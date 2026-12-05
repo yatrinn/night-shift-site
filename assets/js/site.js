@@ -1,4 +1,4 @@
-/* Night Shift Berlin. No tracking, no cookies, no third-party requests.
+/* Nightshift Berlin. No tracking, no cookies, no third-party requests.
    Everything that changes at launch lives in CONFIG. */
 
 const CONFIG = {
