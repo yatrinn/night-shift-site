@@ -98,6 +98,10 @@ a:hover { color: var(--light); }
   margin-bottom: 1.75rem;
 }
 .facts { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.4; margin-bottom: 2.25rem; }
+.hero__motto {
+  position: absolute; z-index: 2; left: var(--pad); bottom: clamp(4rem, 17svh, 11rem);
+  font-weight: 700; font-size: clamp(1.125rem, 1.7vw, 1.625rem); line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance;
+}
 .credit {
   position: absolute; z-index: 2; right: var(--pad); bottom: 1.5rem;
   font-size: 0.8125rem; color: var(--dim);
@@ -134,7 +138,7 @@ tbody tr:first-child > * { padding-top: 0.85rem; }
 
 /* Close */
 .close { padding: clamp(5rem, 12vw, 10rem) var(--pad) clamp(4rem, 8vw, 7rem) calc(var(--pad) + var(--label) + 2rem); }
-.close__line { font-weight: 700; font-size: clamp(1.625rem, 4.1vw, 3.75rem); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 1rem; max-width: 16em; text-wrap: balance; }
+.close__line { font-weight: 700; font-size: clamp(1.625rem, 4.1vw, 3.75rem); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 1.75rem; max-width: 16em; text-wrap: balance; }
 .close__date { font-size: clamp(1.125rem, 1.5vw, 1.375rem); color: var(--dim); margin-bottom: 2rem; }
 
 /* Footer */
@@ -160,6 +164,7 @@ tbody tr:first-child > * { padding-top: 0.85rem; }
   .map { position: relative; right: auto; top: auto; transform: none; width: auto; margin: 0 calc(-1 * var(--pad)); aspect-ratio: 5 / 4; }
   .map::after { background: linear-gradient(0deg, #000 0%, rgba(0,0,0,0) 34%), linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,0) 16%); }
   .hero__text { margin-top: -4.5rem; }
+  .hero__motto { position: static; margin-top: 2.5rem; }
   .credit { position: static; margin-top: 1.5rem; }
 }
 
