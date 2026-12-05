@@ -150,7 +150,7 @@ tbody tr:first-child > * { padding-top: 0.85rem; }
 
 /* Footer */
 .foot {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2.5rem;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 2.5rem;
   padding: 2.5rem var(--pad) 3rem;
   font-size: 0.875rem; color: var(--dim);
 }
