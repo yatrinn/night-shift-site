@@ -35,6 +35,7 @@ const CONFIG = {
   $("[data-apply]").forEach((a) => {
     if (href) {
       a.href = href;
+      a.target = "_blank";
       a.rel = "noopener";
       a.hidden = false;
     } else if (a.hasAttribute("data-header")) {
