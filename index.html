@@ -97,6 +97,7 @@ html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
 .c3 h2{font-size:clamp(34px,5.4vw,76px);margin-bottom:11vh}
 .c4{justify-content:flex-end;padding-bottom:8vh}
 .c4 h2{font-size:clamp(40px,6vw,84px)}
+.c4 p{font-size:17px;max-width:none}
 .count{display:flex;gap:clamp(14px,3vw,40px);font-variant-numeric:tabular-nums;margin:2px 0 10px}
 .count div{display:flex;flex-direction:column;align-items:center;gap:6px}
 .count b{font-weight:600;font-size:clamp(40px,6vw,84px);letter-spacing:-.04em;line-height:1}
@@ -143,29 +144,38 @@ html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
     <section class="ch c4">
       <h2>Take your seat<span class="pt">.</span></h2>
       <a class="btn" href="https://luma.com/lydkc77r" data-apply>Apply with CV <i aria-hidden="true">→</i></a>
-      <div class="mono">Applications close 21 March 2027</div>
+      <p>Join us in Berlin on 24–25 April 2027.</p>
     </section>
   </div>
 </div>
 
 <style>
-.end{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--line);padding:40px clamp(20px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.end p{color:#C9CEDD;font-size:17px;line-height:1.5;text-align:center}
-.end p a,.end button{color:var(--ink);text-decoration:underline}
-.end button{background:none;border:0;padding:0;font:inherit;cursor:pointer}
-.end p a:hover,.end button:hover{color:var(--mint)}
+/* few font sizes: headline, serif question, 17px text (16px on phones), 12px mono; the shield countdown keeps its own sizes */
+/* the map fades out into the footer, so there is no hard edge */
+.fx #fx{-webkit-mask-image:linear-gradient(#000 68%,rgba(0,0,0,var(--fade,1)));mask-image:linear-gradient(#000 68%,rgba(0,0,0,var(--fade,1)))}
+.end{position:relative;z-index:1;background:var(--bg);padding:24px clamp(20px,4vw,48px) 32px;display:flex;flex-direction:column;gap:64px}
+.end .asks{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;max-width:960px;margin:0 auto}
+.end p{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;text-align:center;font-size:17px;line-height:1.5}
+.end p span{font-family:var(--head);font-size:clamp(30px,3vw,44px);line-height:1.05;text-wrap:balance;max-width:9em}
+.end p a,.end button{color:var(--mint);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(136,249,192,.45)}
+.end button{background:none;border:0;padding:0;font:inherit;font-weight:500;cursor:pointer}
+.end p a:hover,.end button:hover{text-decoration-color:var(--mint)}
 .end button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
-@media(max-width:700px){.end{grid-template-columns:1fr;gap:20px}.end p{text-align:left}}
-.end .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
-.end .legal span:last-child{text-align:right}
-@media(max-width:700px){.end .legal{grid-template-columns:1fr}.end .legal span:last-child{text-align:left}}
-.end .legal nav{display:flex;gap:24px}
+.end .legal{display:flex;justify-content:center;gap:24px}
 .end .legal a:hover{color:var(--mint)}
+@media(max-width:700px){
+  .end .asks{grid-template-columns:1fr;gap:36px}.end p span{max-width:none}
+  .mark,.bar .go,.btn,.ch p,.c0 p,.c2 p,.c4 p,.end p{font-size:16px}
+  .mark{letter-spacing:.1em}.bar .go{padding:9px 12px}
+}
+@media(max-width:350px){.mark,.bar .go{font-size:14px}}
 </style>
 <footer class="end">
-  <p>Know someone who belongs here?<br><button type="button" id="share">Share this page.</button></p>
-  <p>Want to bring a challenge?<br><a href="https://tally.so/r/aOYbAb" target="_blank" rel="noopener">Become a partner.</a></p>
-  <div class="legal mono"><span>Nightshift · Mission 00 · Build Europe's Shield</span><nav aria-label="Legal"><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a></nav><span>Berlin · 24–25 April 2027</span></div>
+  <div class="asks">
+    <p><span>Know someone who belongs here?</span><button type="button" id="share">Share this page.</button></p>
+    <p><span>Want to bring a challenge?</span><a href="https://tally.so/r/aOYbAb" target="_blank" rel="noopener">Become a partner.</a></p>
+  </div>
+  <nav class="legal mono" aria-label="Legal"><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a></nav>
 </footer>
 </main>
 
@@ -265,6 +275,7 @@ html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
     // the countdown sits inside the shield; while the shield is gone it moves to the top bar
     var on=ease((shield-.55)/.4);sc0.style.opacity=on;sc0.style.visibility=on<.01?'hidden':'visible';
     sc0.style.top=(cy+sc*.38)+'px';sc0.style.setProperty('--u',sc+'px');hc.style.opacity=1-on;
+    cv.style.setProperty('--fade',1-ease((prog-3.3)/.5));
   }
   function frame(t){measure();texts();draw(t);requestAnimationFrame(frame)}
   size();addEventListener('resize',function(){size();if(calm)draw(0)});
