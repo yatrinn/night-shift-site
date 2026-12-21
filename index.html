@@ -37,12 +37,13 @@ p{margin:0}
 
 <style>
 .bar{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,48px)}
-.mark{font-weight:600;letter-spacing:.32em;font-size:13px;text-decoration:none}
-.bar .go{font-size:13px;font-weight:500;text-decoration:none;border:1px solid var(--line);padding:9px 16px;border-radius:999px;background:rgba(1,1,13,.5);transition:border-color .2s,color .2s}
+.mark{font-weight:600;letter-spacing:.32em;font-size:17px;text-decoration:none}
+.bar .go{font-size:17px;font-weight:500;white-space:nowrap;text-decoration:none;border:1px solid var(--line);padding:10px 20px;border-radius:999px;background:rgba(1,1,13,.5);transition:border-color .2s,color .2s}
 .bar .go:hover{border-color:var(--mint);color:var(--mint)}
 .hc{opacity:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hc b{font-weight:500;color:var(--mint)}
-@media(max-width:640px){.hc{font-size:0;letter-spacing:0}.hc b{font-size:11px;letter-spacing:.08em}}
+@media(max-width:640px){.bar{padding:16px}.mark{font-size:15px;letter-spacing:.16em}.bar .go{font-size:15px;padding:9px 13px}.hc{font-size:0;letter-spacing:0}.hc b{font-size:11px;letter-spacing:.08em}}
+@media(max-width:380px){.mark,.bar .go{font-size:13px}}
 </style>
 <header class="bar">
   <a class="mark" href="#top">NIGHTSHIFT</a>
@@ -59,7 +60,7 @@ p{margin:0}
 .ch p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:#C9CEDD;max-width:30em}
 .ch .mint{color:var(--mint)}
 .c0{justify-content:flex-start;padding-top:8vh}
-.c0 p{max-width:40em;font-size:17px}
+.c0 p{max-width:40em;font-size:17px;text-wrap:balance}
 .cta{display:flex;flex-direction:column;align-items:center;gap:18px}
 /* headings: lit from above, fading into the dark, coming into focus on load */
 h1,h2{font-family:var(--head)}
@@ -75,15 +76,16 @@ html[data-type="3"] .ch h1 .mint{text-transform:uppercase;letter-spacing:.05em;f
 html[data-type="3"] .ch h2{font-size:clamp(50px,8.4vw,120px)}
 html[data-type="3"] .c2 h2{font-size:clamp(44px,6.8vw,98px)}
 html[data-type="3"] .c3 h2{font-size:clamp(38px,6vw,86px)}
+html[data-type="3"] .c4 h2{font-size:clamp(44px,7.3vw,106px);line-height:.98}
 html[data-type="3"] .sc .big b{font-family:var(--head);font-weight:400}
 /* how the headings sit in the scene */
 html[data-blend="1"] .ch h1,html[data-blend="1"] .ch h2{background:none;color:rgba(244,246,251,.72);filter:drop-shadow(0 0 30px rgba(136,249,192,.24))}
 html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
-@media(max-width:700px){.c0 p{font-size:15px}}
 .c0>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .c0>*:nth-child(2){animation-delay:.08s}.c0>*:nth-child(3){animation-delay:.16s}
 .c1{justify-content:flex-start;padding-top:12vh}
-.c2{justify-content:center}
+.c1 p{max-width:36em;text-wrap:balance}
+.c2{justify-content:center;padding-bottom:3vh}
 .c2 h2{font-size:clamp(40px,6.4vw,92px)}
 .c2 p{max-width:16em}
 @media(max-width:600px){.c2 p{font-size:15px;max-width:14em}.c2 h2{font-size:38px}}
@@ -123,47 +125,42 @@ html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
       <div class="hint" aria-hidden="true"><span></span><div class="mono">Scroll</div></div>
     </section>
     <section class="ch c1">
-      <div class="mono">The crew</div>
       <h2>200 seats<span class="pt">.</span></h2>
-      <p>You apply with your CV. The 200 people who get in have built real things, in code or in metal. <span class="mint">One of these seats is yours.</span></p>
+      <p>You apply with your CV. Everyone who gets in has already shipped something real, in software or hardware. <span class="mint">One of these seats could be yours.</span></p>
     </section>
     <section class="ch c2">
-      <div class="mono">The night</div>
       <h2>12 hours<span class="pt">.</span></h2>
       <p>Build starts Saturday at 20:00 and stops Sunday at 08:00. Then every team demos live.</p>
     </section>
     <section class="ch c3">
       <h2>Sealed until kick-off<span class="pt">.</span></h2>
-      <p>Partners and challenges are revealed in the room, Saturday at 18:00. Not a minute before.</p>
+      <p>The challenges are revealed in the room, Saturday at 18:00. Not&nbsp;a&nbsp;minute&nbsp;before.</p>
     </section>
     <section class="ch c4">
       <h2>Take your seat<span class="pt">.</span></h2>
       <a class="btn" href="https://luma.com/lydkc77r" data-apply>Apply with CV <i aria-hidden="true">→</i></a>
-      <div class="mono">Applications close 21 March 2027 · Berlin · Free to attend</div>
+      <div class="mono">Applications close 21 March 2027</div>
     </section>
   </div>
 </div>
 
 <style>
-.end{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--line);padding:56px clamp(20px,4vw,48px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px}
-.end h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:10px 0 8px}
-.end p{color:var(--dim);line-height:1.55;max-width:34em}
-.end p a{color:var(--ink)}
-.end .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.end{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--line);padding:40px clamp(20px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.end p{color:#C9CEDD;font-size:17px;line-height:1.5;text-align:center}
+.end p a,.end button{color:var(--ink);text-decoration:underline}
+.end button{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.end p a:hover,.end button:hover{color:var(--mint)}
+.end button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+@media(max-width:700px){.end{grid-template-columns:1fr;gap:20px}.end p{text-align:left}}
+.end .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+.end .legal span:last-child{text-align:right}
+@media(max-width:700px){.end .legal{grid-template-columns:1fr}.end .legal span:last-child{text-align:left}}
 .end .legal nav{display:flex;gap:24px}
 .end .legal a:hover{color:var(--mint)}
 </style>
 <footer class="end">
-  <div>
-    <div class="mono">For partners</div>
-    <h3>Bring one real problem.</h3>
-    <p>200 engineers spend twelve hours on it and demo to you the next morning. Partners are named at kick-off. A few places are open: <a href="mailto:partners@nightshift.berlin">partners@nightshift.berlin</a></p>
-  </div>
-  <div>
-    <div class="mono">The facts</div>
-    <h3>A defence hackathon, overnight.</h3>
-    <p>Saturday 24 April to Sunday 25 April 2027, Berlin. Teams of two to five. Benches, tools and food on site. The address goes to the 200.</p>
-  </div>
+  <p>Know someone who belongs here?<br><button type="button" id="share">Share this page.</button></p>
+  <p>Want to bring a challenge?<br><a href="https://tally.so/r/aOYbAb" target="_blank" rel="noopener">Become a partner.</a></p>
   <div class="legal mono"><span>Nightshift · Mission 00 · Build Europe's Shield</span><nav aria-label="Legal"><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a></nav><span>Berlin · 24–25 April 2027</span></div>
 </footer>
 </main>
@@ -273,6 +270,21 @@ html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
     addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
     requestAnimationFrame(frame);
   }
+})();
+</script>
+<script>
+// share button: the system share sheet on touch devices, otherwise copy the link; utm_source is passed on to Luma by site.js
+(function(){
+  var b=document.getElementById('share'),label=b.textContent,url=new URL('./?utm_source=share',location.href).href;
+  function say(m){b.textContent=m;setTimeout(function(){b.textContent=label},2500)}
+  function copy(){
+    if(!navigator.clipboard)return prompt('Copy this link:',url);
+    navigator.clipboard.writeText(url).then(function(){say('Link copied.')},function(){prompt('Copy this link:',url)});
+  }
+  b.addEventListener('click',function(){
+    if(navigator.share&&matchMedia('(pointer: coarse)').matches)navigator.share({title:'Nightshift Berlin',url:url}).catch(function(e){if(e.name!=='AbortError')copy()});
+    else copy();
+  });
 })();
 </script>
 <script src="assets/js/site.js?v=8"></script>
