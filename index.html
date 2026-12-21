@@ -37,12 +37,13 @@ p{margin:0}
 
 <style>
 .bar{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,48px)}
-.mark{font-weight:600;letter-spacing:.32em;font-size:13px;text-decoration:none}
-.bar .go{font-size:13px;font-weight:500;text-decoration:none;border:1px solid var(--line);padding:9px 16px;border-radius:999px;background:rgba(1,1,13,.5);transition:border-color .2s,color .2s}
+.mark{font-weight:600;letter-spacing:.32em;font-size:17px;text-decoration:none}
+.bar .go{font-size:17px;font-weight:500;white-space:nowrap;text-decoration:none;border:1px solid var(--line);padding:10px 20px;border-radius:999px;background:rgba(1,1,13,.5);transition:border-color .2s,color .2s}
 .bar .go:hover{border-color:var(--mint);color:var(--mint)}
 .hc{opacity:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hc b{font-weight:500;color:var(--mint)}
-@media(max-width:640px){.hc{font-size:0;letter-spacing:0}.hc b{font-size:11px;letter-spacing:.08em}}
+@media(max-width:640px){.bar{padding:16px}.mark{font-size:15px;letter-spacing:.16em}.bar .go{font-size:15px;padding:9px 13px}.hc{font-size:0;letter-spacing:0}.hc b{font-size:11px;letter-spacing:.08em}}
+@media(max-width:380px){.mark,.bar .go{font-size:13px}}
 </style>
 <header class="bar">
   <a class="mark" href="#top">NIGHTSHIFT</a>
@@ -59,7 +60,7 @@ p{margin:0}
 .ch p{font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:#C9CEDD;max-width:30em}
 .ch .mint{color:var(--mint)}
 .c0{justify-content:flex-start;padding-top:8vh}
-.c0 p{max-width:40em;font-size:17px}
+.c0 p{max-width:40em;font-size:17px;text-wrap:balance}
 .cta{display:flex;flex-direction:column;align-items:center;gap:18px}
 /* headings: lit from above, fading into the dark, coming into focus on load */
 h1,h2{font-family:var(--head)}
@@ -79,7 +80,6 @@ html[data-type="3"] .sc .big b{font-family:var(--head);font-weight:400}
 /* how the headings sit in the scene */
 html[data-blend="1"] .ch h1,html[data-blend="1"] .ch h2{background:none;color:rgba(244,246,251,.72);filter:drop-shadow(0 0 30px rgba(136,249,192,.24))}
 html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
-@media(max-width:700px){.c0 p{font-size:15px}}
 .c0>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .c0>*:nth-child(2){animation-delay:.08s}.c0>*:nth-child(3){animation-delay:.16s}
 .c1{justify-content:flex-start;padding-top:12vh}
@@ -123,7 +123,6 @@ html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
       <div class="hint" aria-hidden="true"><span></span><div class="mono">Scroll</div></div>
     </section>
     <section class="ch c1">
-      <div class="mono">The crew</div>
       <h2>200 seats<span class="pt">.</span></h2>
       <p>You apply with your CV. The 200 people who get in have built real things, in code or in metal. <span class="mint">One of these seats is yours.</span></p>
     </section>
