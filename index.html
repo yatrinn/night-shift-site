@@ -251,7 +251,7 @@ html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
     function fit(j){return Math.min(anchor[j][1]*u,W*.45/half[j])}
     var cy=lerp(anchor[k][0],anchor[k+1][0],f)*H,sc=lerp(fit(k),fit(k+1),f);u=Math.min(u,W*.36);
     tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
-    var flat=(k===0?f:k===3?1-f:1),shield=1-flat,mv=k===0?1-f*.86:.14*(1-f),yaw=(Math.sin(t*.00032)*.2+tx*.34)*mv,pit=ty*.2*mv;
+    var flat=(k===0?f:k===3?1-f:1),shield=1-flat,mv=k===0?1-f*.86:k===3?.14*(1-f):.14,yaw=(Math.sin(t*.00032)*.2+tx*.34)*mv,pit=ty*.2*mv;
     var cyw=Math.cos(yaw),syw=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),stir=Math.sin(f*Math.PI);
     function proj(px,py,pz){var X=px*cyw+pz*syw,Z=-px*syw+pz*cyw,Y=py*cp-Z*sp;Z=py*sp+Z*cp;var per=3.2/(3.2-Z);return [W/2+X*sc*per,cy+Y*sc*per,per]}
     x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
