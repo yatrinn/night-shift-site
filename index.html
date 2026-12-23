@@ -274,13 +274,13 @@ html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
       if(al<.01||q[0]<-4||q[0]>W+4||q[1]<-4||q[1]>H+4)continue;var r=lerp(1.5,ds,shield)*q[2];g.globalAlpha=al;g.beginPath();g.arc(q[0],q[1],r,0,6.2832);g.fill()}
     }
     if(keep){x.globalAlpha=1;x.drawImage(mapC,0,0,W,H)}
-    // capitals send a light to Berlin
+    // capitals link up with Berlin: a whole line lights up and fades. Nothing flies towards the city, so it cannot read as incoming fire
     if(shield>.02){x.strokeStyle='#88F9C0';x.lineWidth=1;
       for(i=0;i<cities.length;i++){var ct=cities[i],cq=projm(ct[0]*ms,BY+(ct[1]-BY)*ms,ct[2]),ph=(t*.00011+i*.618)%1;
         x.globalAlpha=.8*shield;x.fillStyle='#F4F6FB';x.beginPath();x.arc(cq[0],cq[1],2.2,0,6.2832);x.fill();
-        if(ph<.26){var e=ease(ph/.26),e0=ease(Math.max(0,ph/.26-.22)),glow=Math.sin(ph/.26*Math.PI)*shield;
-          var hx=lerp(cq[0],b[0],e),hy=lerp(cq[1],b[1],e);x.globalAlpha=glow*.5;x.beginPath();x.moveTo(lerp(cq[0],b[0],e0),lerp(cq[1],b[1],e0));x.lineTo(hx,hy);x.stroke();
-          x.globalAlpha=glow;x.drawImage(sMint,hx-5,hy-5,10,10)}}}
+        if(ph<.18){var glow=Math.sin(ph/.18*Math.PI)*shield;
+          x.globalAlpha=glow*.3;x.beginPath();x.moveTo(cq[0],cq[1]);x.lineTo(b[0],b[1]);x.stroke();
+          x.globalAlpha=glow*.9;x.drawImage(sMint,cq[0]-6,cq[1]-6,12,12)}}}
     // Berlin
     if(shield>.02){var pl=(t*.0006)%1,bs=sc*.06;x.globalAlpha=shield;x.drawImage(sMint,b[0]-bs,b[1]-bs,bs*2,bs*2);
       x.globalAlpha=shield*(1-pl)*.8;x.strokeStyle='#88F9C0';x.lineWidth=1.2;x.beginPath();x.arc(b[0],b[1],bs*(.5+pl*2.4),0,6.2832);x.stroke();
