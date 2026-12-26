@@ -129,6 +129,8 @@ html[data-blend="1"] .ch h1 .mint{background:none;color:rgba(136,249,192,.84)}
 .sc .hms{font-family:var(--mono);font-size:calc(var(--u,190px)*.1);color:var(--mint);letter-spacing:.04em}
 .fx .ch{position:absolute;inset:0;min-height:0;opacity:0;pointer-events:none;will-change:opacity,transform}
 .fx .c0{opacity:1;pointer-events:auto}
+/* the seats text stands 12 % of the height above the grid; same numbers as anchor[1] and half[1] in the script */
+@media(min-height:561px){.fx .c1{justify-content:flex-end;padding-top:0;padding-bottom:calc(32vh + min(13.5vh,9.18vw) + 12vh);padding-bottom:calc(32svh + min(13.5svh,9.18vw) + 12svh)}}
 </style>
 <main id="top">
 <div class="stage" id="stage">
