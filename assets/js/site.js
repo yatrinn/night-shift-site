@@ -3,9 +3,9 @@
 
 const CONFIG = {
   applyUrl: "https://luma.com/lydkc77r",        // public Luma link; empty keeps the apply buttons closed
-  contactEmail: "",    // shown on the imprint
+  contactEmail: "yanniktr@icloud.com",    // shown on the imprint
   partnerEmail: "",    // partner enquiries; falls back to contactEmail
-  postalAddress: "",   // imprint, required before launch (use <br> between lines)
+  postalAddress: "Am Schieferstollen 2<br>57399 Kirchhundem<br>Germany",   // imprint (use <br> between lines)
   responsible: "Yannik Trinn",
 };
 
